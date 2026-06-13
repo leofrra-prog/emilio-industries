@@ -4,31 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emilió Industries | Conseil, Audiovisuel & Label</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #f97316; /* Orange Néon */
-            --border: #334155;
+            --bg-color: #fdfaf6; /* Off-white warm */
+            --text-main: #111111;
+            --text-muted: #555555;
+            --accent: #FF3B00; /* Vibrant Orange/Red */
+            --card-bg: #ffffff;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            cursor: none; /* Custom cursor */
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
         h1, h2, h3, .brand {
-            font-family: 'Georgia', serif;
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+            transform: translate(-50%, -50%);
+        }
+        .cursor.hovering {
+            transform: translate(-50%, -50%) scale(2.5);
+            background-color: rgba(255, 59, 0, 0.1);
+            border-color: transparent;
         }
 
         /* Navbar */
@@ -36,21 +58,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 5%;
-            border-bottom: 1px solid var(--border);
-            background-color: rgba(15, 23, 42, 0.95);
-            position: sticky;
+            padding: 2rem 5%;
+            position: fixed;
+            width: 100%;
             top: 0;
             z-index: 100;
+            background: rgba(253, 250, 246, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(17, 17, 17, 0.05);
         }
 
         .brand {
             font-size: 1.5rem;
-            font-weight: bold;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-light);
+            letter-spacing: -0.5px;
             text-decoration: none;
+            color: var(--text-main);
         }
 
         .brand span {
@@ -58,246 +82,422 @@
         }
 
         .nav-links a {
-            color: var(--text-light);
+            color: var(--text-main);
             text-decoration: none;
-            margin-left: 2rem;
-            font-size: 0.9rem;
+            margin-left: 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
-            transition: color 0.3s;
+            position: relative;
         }
 
-        .nav-links a:hover {
-            color: var(--accent);
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
         .hero {
-            padding: 8rem 5%;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            background: radial-gradient(circle at top right, #1e293b 0%, transparent 40%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            position: relative;
         }
 
         .hero h1 {
-            font-size: 4rem;
-            line-height: 1.1;
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 1;
+            font-weight: 800;
             margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            max-width: 800px;
+            max-width: 1000px;
+            letter-spacing: -2px;
         }
 
-        .hero h1 span {
+        /* Typewriter effect span */
+        .dynamic-text {
             color: var(--accent);
+            border-right: 4px solid var(--accent);
+            padding-right: 8px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--text-light);
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 2px;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .cta-btn:hover {
-            background-color: #ea580c;
-            transform: translateY(-2px);
-        }
-
-        /* Services Section */
-        .services {
-            padding: 6rem 5%;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            text-transform: uppercase;
+            max-width: 500px;
             margin-bottom: 3rem;
-            border-left: 5px solid var(--accent);
-            padding-left: 1rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 5%;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 50px;
+            height: 1px;
+            background-color: var(--text-main);
+            animation: stretch 2s infinite ease-in-out;
+            transform-origin: left;
+        }
+
+        @keyframes stretch {
+            0% { transform: scaleX(0); }
+            50% { transform: scaleX(1); }
+            100% { transform: scaleX(0); transform-origin: right; }
+        }
+
+        /* Services Section (Interactive Cards) */
+        .services {
+            padding: 8rem 5%;
+            background-color: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .services .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 4rem;
+            letter-spacing: -1px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
 
+        /* The Interactive Card */
         .card {
-            background-color: var(--bg-card);
-            padding: 2.5rem 2rem;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            transition: transform 0.3s, border-color 0.3s;
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--accent);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
         }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
             border-color: var(--accent);
         }
 
+        .card:hover::before {
+            transform: translateY(0);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
         .card-icon {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2) rotate(-10deg);
         }
 
         .card h3 {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             margin-bottom: 1rem;
-            color: var(--text-light);
+            color: var(--bg-color);
         }
 
         .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
+            color: #aaaaaa;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            transition: color 0.5s;
+        }
+
+        .card:hover p {
+            color: #ffffff;
         }
 
         .card ul {
             list-style: none;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover ul {
+            max-height: 200px;
+            opacity: 1;
         }
 
         .card ul li {
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
-            position: relative;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease forwards;
         }
 
-        .card ul li::before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
+        .card:hover ul li {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .card:hover ul li:nth-child(1) { transition-delay: 0.1s; }
+        .card:hover ul li:nth-child(2) { transition-delay: 0.2s; }
+        .card:hover ul li:nth-child(3) { transition-delay: 0.3s; }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Footer */
         footer {
-            background-color: #020617;
-            padding: 4rem 5%;
-            border-top: 1px solid var(--border);
+            padding: 6rem 5%;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 2rem;
+            align-items: flex-end;
+            background-color: var(--bg-color);
         }
 
-        .footer-info h4 {
-            font-family: 'Georgia', serif;
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
+        .footer-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 600px;
         }
 
-        .footer-info p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-contact a {
+        .footer-text a {
             color: var(--accent);
             text-decoration: none;
-            font-weight: bold;
+            position: relative;
         }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
+        .footer-text a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
         }
+
+        .footer-text a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .footer-meta {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
     </style>
 </head>
 <body>
 
+    <!-- Custom Cursor -->
+    <div class="cursor" id="custom-cursor"></div>
+
     <nav>
-        <a href="#" class="brand">Emilió <span>Industries</span></a>
+        <a href="#" class="brand interactive">Emilió <span>Industries</span></a>
         <div class="nav-links">
-            <a href="#services">Pôles d'Expertise</a>
-            <a href="#vision">Méthode</a>
-            <a href="#contact">Contact</a>
+            <a href="#services" class="interactive">Expertises</a>
+            <a href="#contact" class="interactive">Contact</a>
         </div>
     </nav>
 
     <section class="hero">
-        <h1>La structure qui rend ta <span>vision concrète.</span></h1>
-        <p>Faire le pont entre l'expertise institutionnelle des politiques sociales et la puissance de la production multimédia moderne. De l'audit stratégique à la réalisation cinématographique.</p>
-        <a href="#contact" class="cta-btn">Solliciter une intervention</a>
+        <h1 class="reveal">La structure qui rend ta <br><span class="dynamic-text" id="typewriter"></span></h1>
+        <p class="reveal" style="transition-delay: 0.2s;">Faire le pont entre l'expertise institutionnelle des politiques sociales et la puissance de la production multimédia moderne.</p>
+        
+        <div class="scroll-indicator reveal" style="transition-delay: 0.4s;">Scroll pour découvrir</div>
     </section>
 
     <section id="services" class="services">
-        <h2 class="section-title">Nos 3 Piliers</h2>
+        <h2 class="section-title reveal">Trois pôles.<br>Une seule exigence.</h2>
         
         <div class="grid">
             <!-- Pôle 1 -->
-            <div class="card">
-                <div class="card-icon">🏛️</div>
-                <h3>Conseil & Ingénierie Sociale</h3>
-                <p>Expertise pointue en protection de l'enfance. Interventions destinées aux universités, à l'ENPJJ et aux départements.</p>
-                <ul>
-                    <li>Masterclass sur l'Adultisme</li>
-                    <li>Audit de Participation Transformatrice</li>
-                    <li>Accompagnement institutionnel</li>
-                </ul>
+            <div class="card reveal interactive" style="transition-delay: 0.1s;">
+                <div class="card-content">
+                    <span class="card-icon">🏛️</span>
+                    <h3>Conseil & Ingénierie</h3>
+                    <p>Expertise pointue en protection de l'enfance. Interventions destinées aux universités, à l'ENPJJ et aux départements.</p>
+                    <ul>
+                        <li>Masterclass sur l'Adultisme</li>
+                        <li>Audit de Participation</li>
+                        <li>Ingénierie de projet social</li>
+                    </ul>
+                </div>
             </div>
 
             <!-- Pôle 2 -->
-            <div class="card">
-                <div class="card-icon">🎥</div>
-                <h3>Création Audiovisuelle</h3>
-                <p>Production d'images brutes et esthétiques. Maîtrise totale du cadre légal (droits à l'image, cessions).</p>
-                <ul>
-                    <li>Films documentaires & Captations</li>
-                    <li>Réalisation de clips musicaux</li>
-                    <li>Identité visuelle & Design brutaliste</li>
-                </ul>
+            <div class="card reveal interactive" style="transition-delay: 0.2s;">
+                <div class="card-content">
+                    <span class="card-icon">🎥</span>
+                    <h3>Création Audiovisuelle</h3>
+                    <p>Production d'images brutes et esthétiques. Maîtrise totale du cadre légal (droits à l'image, cessions).</p>
+                    <ul>
+                        <li>Films documentaires</li>
+                        <li>Réalisation de clips (Cinéma)</li>
+                        <li>Identité visuelle</li>
+                    </ul>
+                </div>
             </div>
 
             <!-- Pôle 3 -->
-            <div class="card">
-                <div class="card-icon">🎧</div>
-                <h3>Label & Édition Musicale</h3>
-                <p>Développement d'artistes indépendants avec un modèle financier transparent. Vous gardez 100% de votre SACEM.</p>
-                <ul>
-                    <li>Production & Financement studio</li>
-                    <li>Stratégie de distribution numérique</li>
-                    <li>Gestion des Droits Voisins</li>
-                </ul>
+            <div class="card reveal interactive" style="transition-delay: 0.3s;">
+                <div class="card-content">
+                    <span class="card-icon">🎧</span>
+                    <h3>Label Musical</h3>
+                    <p>Développement d'artistes indépendants avec un modèle financier transparent. Protégez 100% de votre SACEM.</p>
+                    <ul>
+                        <li>Production & Studio</li>
+                        <li>Stratégie de distribution</li>
+                        <li>Gestion des Droits Voisins</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
     <footer id="contact">
-        <div class="footer-info">
-            <h4>Emilió Industries</h4>
-            <p>Dirigé par M. Emilió Ferreira</p>
-            <p>Consultant & Producteur</p>
+        <div class="footer-text reveal">
+            Prêt à structurer votre projet ?<br>
+            <a href="mailto:contact@emilio.industries" class="interactive">Parlons-en.</a>
         </div>
-        <div class="footer-info">
-            <h4>Siège Social</h4>
-            <p>Lille, Hauts-de-France</p>
-            <p>Intervention nationale B2B</p>
-        </div>
-        <div class="footer-info">
-            <h4>Contact</h4>
-            <p>Demande de devis & Booking :</p>
-            <p class="footer-contact"><a href="mailto:contact@emilio.industries">contact@emilio.industries</a></p>
+        <div class="footer-meta reveal" style="transition-delay: 0.2s;">
+            M. Emilió Ferreira<br>
+            Lille, Hauts-de-France<br>
+            © 2026 Emilió Industries
         </div>
     </footer>
 
+    <script>
+        // 1. Custom Cursor Logic
+        const cursor = document.getElementById('custom-cursor');
+        const interactives = document.querySelectorAll('.interactive');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        // 2. Typewriter Effect
+        const words = ["vision concrète.", "voix écoutée.", "carrière légitime.", "musique rentable."];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function type() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            typewriterElement.textContent = currentWord.substring(0, charIndex);
+
+            let typingSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typingSpeed = 2000; // Pause at the end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typingSpeed = 500; // Pause before typing new word
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+        
+        // Start typing effect
+        setTimeout(type, 1000);
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
 </body>
-</html>
+</html>"""
+
+with open("index_v2_interactif.html", "w", encoding="utf-8") as f:
+    f.write(html_v2)
+    
+print("File index_v2_interactif.html generated successfully.")
