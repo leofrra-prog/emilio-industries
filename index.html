@@ -1,456 +1,103 @@
-html_v3 = """<!DOCTYPE html>
+html_v4 = """<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emilió Industries | Liquid Glass Edition</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Emilió Industries | Portail Expert & Production</title>
     <style>
         :root {
-            --bg-dark: #07090f;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --text-main: #ffffff;
-            --text-muted: #a0aec0;
-            --blob-1: #3b82f6; /* Ocean Blue */
-            --blob-2: #10b981; /* Nature Green */
-            --blob-3: #8b5cf6; /* Futuristic Purple */
+            --bg: #ffffff;
+            --text: #000000;
+            --accent: #FF3B00;
+            --border: #000000;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        /* Fluid Background (Liquid Glass Effect) */
-        .background-container {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -1;
-            overflow: hidden;
-            background: var(--bg-dark);
-        }
-
-        .blob {
-            position: absolute;
-            filter: blur(80px);
-            opacity: 0.6;
-            animation: moveBlobs 20s infinite alternate ease-in-out;
-        }
-
-        .blob-1 {
-            top: -10%; left: -10%;
-            width: 50vw; height: 50vw;
-            background: var(--blob-1);
-            animation-delay: 0s;
-        }
-
-        .blob-2 {
-            bottom: -20%; right: -10%;
-            width: 60vw; height: 60vw;
-            background: var(--blob-2);
-            animation-delay: -5s;
-        }
-
-        .blob-3 {
-            top: 40%; left: 40%;
-            width: 40vw; height: 40vw;
-            background: var(--blob-3);
-            animation-delay: -10s;
-        }
-
-        @keyframes moveBlobs {
-            0% { transform: translate(0, 0) scale(1); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
-            50% { transform: translate(10vw, 15vh) scale(1.1); border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; }
-            100% { transform: translate(-10vw, -10vh) scale(0.9); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
-        }
-
-        /* Glassmorphism Utilities */
-        .glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-        }
-
-        /* Navbar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--glass-border);
-            background: rgba(7, 9, 15, 0.4);
-            backdrop-filter: blur(12px);
-        }
-
-        .brand {
-            font-size: 1.5rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-main);
-            text-decoration: none;
-        }
-
-        .brand span { color: var(--blob-2); }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 5%;
-            padding-top: 100px;
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 6vw, 5.5rem);
-            line-height: 1.1;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            max-width: 900px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, var(--blob-1), var(--blob-2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 3rem;
-        }
-
-        /* Expandable Services Cards */
-        .services {
-            padding: 5rem 5%;
-        }
-
-        .services-container {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .service-card {
-            border-radius: 24px;
-            padding: 2.5rem;
-            transition: transform 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .service-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-        }
-
-        .service-info h2 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .service-info p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 800px;
-        }
-
-        .toggle-btn {
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 0.8rem 2rem;
-            border-radius: 30px;
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .toggle-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        /* The expandable details / tariffs */
-        .service-details {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            margin-top: 0;
-        }
-
-        .service-card.active .service-details {
-            max-height: 1000px; /* arbitrary large height to allow content */
-            opacity: 1;
-            margin-top: 2rem;
-            border-top: 1px solid var(--glass-border);
-            padding-top: 2rem;
-        }
-
-        /* Glassmorphism Tables */
-        .pricing-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            margin-bottom: 1rem;
-        }
-
-        .pricing-table th, .pricing-table td {
-            padding: 1.2rem;
-            text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .pricing-table th {
-            color: var(--text-muted);
-            font-weight: 400;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-
-        .pricing-table td strong {
-            display: block;
-            font-size: 1.1rem;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-
-        .pricing-table td span.desc {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .pricing-table td.price {
-            text-align: right;
-            font-weight: 600;
-            color: var(--blob-2);
-            font-size: 1.2rem;
-            white-space: nowrap;
-        }
-
-        /* Footer */
-        footer {
-            padding: 4rem 5%;
-            text-align: center;
-            border-top: 1px solid var(--glass-border);
-            color: var(--text-muted);
-            margin-top: 4rem;
-        }
-
-        @media (max-width: 768px) {
-            .service-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-            .toggle-btn { width: 100%; }
-            .pricing-table th, .pricing-table td { display: block; width: 100%; }
-            .pricing-table td.price { text-align: left; padding-top: 0; }
-        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.2; margin: 0; padding: 20px; }
+        .grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .box { border: 1px solid var(--border); padding: 20px; position: relative; }
+        .full { grid-column: span 4; }
+        .double { grid-column: span 2; }
+        h1 { font-size: 8rem; margin: 0; line-height: 0.8; text-transform: uppercase; letter-spacing: -5px; }
+        h2 { font-size: 2rem; text-transform: uppercase; border-bottom: 2px solid black; padding-bottom: 5px; margin-top:0; }
+        .price-tag { font-weight: bold; color: var(--accent); }
+        .module-details { display: none; margin-top: 10px; border-top: 1px solid black; padding-top: 10px; }
+        .btn-toggle { cursor: pointer; text-decoration: underline; color: var(--accent); display:block; margin-top:10px; }
+        footer { margin-top: 50px; padding: 20px; border: 1px solid black; }
+        input, textarea { border: 1px solid black; padding: 10px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
-    <!-- Fluid Glass Background -->
-    <div class="background-container">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+<div class="grid-container">
+    <div class="box full">
+        <h1>Emilió<br>Industries</h1>
+        <p>CONSEIL SOCIAL • PRODUCTION CINÉMA • ÉDITION MUSICALE</p>
     </div>
 
-    <nav>
-        <a href="#" class="brand">Emilió <span>Ind.</span></a>
-    </nav>
-
-    <section class="hero">
-        <h1>La puissance d'une agence.<br><span>L'agilité du naturel.</span></h1>
-        <p>Un accompagnement sur-mesure pour <strong>toutes les structures</strong> : institutions, universités, associations et acteurs culturels. Du conseil stratégique à la production cinématographique, découvrez notre catalogue interactif.</p>
-    </section>
-
-    <section class="services">
-        <div class="services-container">
-            
-            <!-- CARD 1: CONSEIL -->
-            <div class="service-card glass">
-                <div class="service-header" onclick="toggleCard(this)">
-                    <div class="service-info">
-                        <h2>🏛️ Pôle Conseil & Ingénierie</h2>
-                        <p>Interventions à haute valeur ajoutée, destinées à l'ensemble du tissu institutionnel, académique et associatif.</p>
-                    </div>
-                    <button class="toggle-btn">Voir les tarifs & Détails</button>
-                </div>
-                <div class="service-details">
-                    <table class="pricing-table">
-                        <tr>
-                            <th>Prestation (Ingénierie Sociale)</th>
-                            <th style="text-align: right;">Tarification (HT)</th>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Conférence de Rang Expert / Keynote</strong>
-                                <span class="desc">Intervention plénière (1h à 3h) sur l'Adultisme ou la participation.</span>
-                            </td>
-                            <td class="price">800 € – 1 500 €</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Mission d'Audit & Diagnostic</strong>
-                                <span class="desc">Immersion dans votre institution. Entretiens, rapports et préconisations.</span>
-                            </td>
-                            <td class="price">4 000 € – 15 000 €</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Ingénierie de Campagne Publique</strong>
-                                <span class="desc">Conception intellectuelle d'une campagne de sensibilisation.</span>
-                            </td>
-                            <td class="price">Dès 3 500 €</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- CARD 2: AUDIOVISUEL -->
-            <div class="service-card glass">
-                <div class="service-header" onclick="toggleCard(this)">
-                    <div class="service-info">
-                        <h2>🎥 Pôle Audiovisuel & Cinéma</h2>
-                        <p>Production d'images brutes. Maîtrise totale du cadre légal. Équipement premium et équipe dédiée.</p>
-                    </div>
-                    <button class="toggle-btn">Voir les tarifs & Détails</button>
-                </div>
-                <div class="service-details">
-                    <table class="pricing-table">
-                        <tr>
-                            <th>Type de Production</th>
-                            <th style="text-align: right;">Tarification (HT)</th>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Film Institutionnel / Documentaire</strong>
-                                <span class="desc">Tournage multi-jours, montage, étalonnage cinéma. Droits inclus.</span>
-                            </td>
-                            <td class="price">Dès 6 000 €</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Réalisation de Clip Musical</strong>
-                                <span class="desc">Du clip digital léger au court-métrage narratif lourd. FX inclus.</span>
-                            </td>
-                            <td class="price">1 500 € – 10 000 €+</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Captation Événementielle Globale</strong>
-                                <span class="desc">Dispositif multi-caméras pour conférences ou concerts.</span>
-                            </td>
-                            <td class="price">1 200 € – 3 500 € / j</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- CARD 3: LABEL MUSICAL -->
-            <div class="service-card glass">
-                <div class="service-header" onclick="toggleCard(this)">
-                    <div class="service-info">
-                        <h2>🎧 Label & Édition Musicale</h2>
-                        <p>Structuration, financement et marketing musical. Le producteur avance les frais, l'artiste garde sa SACEM.</p>
-                    </div>
-                    <button class="toggle-btn">Voir les tarifs & Détails</button>
-                </div>
-                <div class="service-details">
-                    <table class="pricing-table">
-                        <tr>
-                            <th>Services Marketing & Distribution</th>
-                            <th style="text-align: right;">Tarification (HT)</th>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Distribution Numérique (Spotify, Apple...)</strong>
-                                <span class="desc">Création des Smartlinks, optimisation métadonnées.</span>
-                            </td>
-                            <td class="price">Forfait 300 €</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Campagne de Relations Presse (RP)</strong>
-                                <span class="desc">Envoi aux médias ciblés, relances et reporting de parutions.</span>
-                            </td>
-                            <td class="price">600 € – 1 500 €</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <strong>Achat d'Espace & Marketing Digital</strong>
-                                <span class="desc">Gestion de campagnes Meta Ads, TikTok Ads pour booster les streams.</span>
-                            </td>
-                            <td class="price">20% du budget Média</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
+    <!-- MODULES DE FORMATION -->
+    <div class="box full">
+        <h2>Catalogue de Formations & Expertises</h2>
+    </div>
+    
+    <div class="box double" id="mod1">
+        <h3>1. Déconstruire l'Adultisme</h3>
+        <p>Masterclass 3h - <span class="price-tag">600€ HT</span></p>
+        <span class="btn-toggle" onclick="toggle('d1')">Voir programme détaillé</span>
+        <div id="d1" class="module-details">
+            <ul>
+                <li>Généalogie du concept : définition sociologique.</li>
+                <li>Adultisme institutionnel : mécanismes invisibles.</li>
+                <li>Conséquences : syndrome de l'impuissance apprise.</li>
+                <li>Boîte à outils : posture du collaborateur éducatif.</li>
+            </ul>
         </div>
-    </section>
+    </div>
 
-    <footer>
-        <p>Emilió Industries © 2026 — Lille, Hauts-de-France.</p>
-    </footer>
+    <div class="box double" id="mod2">
+        <h3>2. Participation Transformatrice</h3>
+        <p>Formation 7h - <span class="price-tag">900€ HT</span></p>
+        <span class="btn-toggle" onclick="toggle('d2')">Voir programme détaillé</span>
+        <div id="d2" class="module-details">
+            <ul>
+                <li>Loi Taquet : limites des CVS actuels.</li>
+                <li>Échelle de Hart : de la manipulation à la co-décision.</li>
+                <li>Méthodologie : projet participatif sécurisé.</li>
+                <li>Atelier co-design : réécriture du livret d'accueil.</li>
+            </ul>
+        </div>
+    </div>
 
-    <script>
-        function toggleCard(element) {
-            // Find the parent card
-            const card = element.closest('.service-card');
-            const btn = element.querySelector('.toggle-btn');
-            
-            // Toggle active class
-            card.classList.toggle('active');
-            
-            // Update button text
-            if (card.classList.contains('active')) {
-                btn.textContent = 'Fermer les détails';
-                btn.style.background = 'rgba(255, 255, 255, 0.1)';
-            } else {
-                btn.textContent = 'Voir les tarifs & Détails';
-                btn.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0))';
-            }
-        }
-    </script>
+    <!-- CONTACT & MENTIONS -->
+    <div class="box double">
+        <h2>Contact & Devis</h2>
+        <form>
+            <input type="text" placeholder="Nom / Institution" style="width:100%;"><br>
+            <textarea placeholder="Votre demande ou projet..." style="width:100%; height:100px;"></textarea><br>
+            <button type="button" style="background:var(--accent); color:white; border:none; padding:10px; cursor:pointer;">ENVOYER PROJET</button>
+        </form>
+    </div>
+
+    <div class="box double">
+        <h2>Mentions Légales</h2>
+        <p style="font-size: 0.8rem;">
+            Emilió Industries - Entreprise Individuelle.<br>
+            SIRET: [Votre SIRET]<br>
+            TVA non applicable (Art. 293 B du CGI).<br>
+            Propriété intellectuelle : Emilió Ferreira.<br>
+            Politique RGPD : Données conservées selon finalité.
+        </p>
+    </div>
+</div>
+
+<script>
+    function toggle(id) {
+        const el = document.getElementById(id);
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+</script>
+
 </body>
 </html>"""
 
-with open("index_v3_liquidglass.html", "w", encoding="utf-8") as f:
-    f.write(html_v3)
+with open("index_v4_maximalist.html", "w", encoding="utf-8") as f:
+    f.write(html_v4)
     
-print("File index_v3_liquidglass.html generated successfully.")
+print("File index_v4_maximalist.html generated successfully.")
