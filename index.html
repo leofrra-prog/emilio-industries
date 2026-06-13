@@ -1,56 +1,88 @@
-<!DOCTYPE html>
+html_v3 = """<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emilió Industries | Conseil, Audiovisuel & Label</title>
+    <title>Emilió Industries | Liquid Glass Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #fdfaf6; /* Off-white warm */
-            --text-main: #111111;
-            --text-muted: #555555;
-            --accent: #FF3B00; /* Vibrant Orange/Red */
-            --card-bg: #ffffff;
+            --bg-dark: #07090f;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --blob-1: #3b82f6; /* Ocean Blue */
+            --blob-2: #10b981; /* Nature Green */
+            --blob-3: #8b5cf6; /* Futuristic Purple */
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            cursor: none; /* Custom cursor */
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
             color: var(--text-main);
             overflow-x: hidden;
             scroll-behavior: smooth;
         }
 
-        h1, h2, h3, .brand {
-            font-family: 'Syne', sans-serif;
+        /* Fluid Background (Liquid Glass Effect) */
+        .background-container {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--bg-dark);
         }
 
-        /* Custom Cursor */
-        .cursor {
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--accent);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: transform 0.1s ease, background-color 0.2s ease;
-            transform: translate(-50%, -50%);
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: moveBlobs 20s infinite alternate ease-in-out;
         }
-        .cursor.hovering {
-            transform: translate(-50%, -50%) scale(2.5);
-            background-color: rgba(255, 59, 0, 0.1);
-            border-color: transparent;
+
+        .blob-1 {
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: var(--blob-1);
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            bottom: -20%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: var(--blob-2);
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%; left: 40%;
+            width: 40vw; height: 40vw;
+            background: var(--blob-3);
+            animation-delay: -10s;
+        }
+
+        @keyframes moveBlobs {
+            0% { transform: translate(0, 0) scale(1); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            50% { transform: translate(10vw, 15vh) scale(1.1); border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; }
+            100% { transform: translate(-10vw, -10vh) scale(0.9); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
         }
 
         /* Navbar */
@@ -58,446 +90,367 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 100;
-            background: rgba(253, 250, 246, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(7, 9, 15, 0.4);
+            backdrop-filter: blur(12px);
         }
 
         .brand {
             font-size: 1.5rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: -0.5px;
-            text-decoration: none;
-            color: var(--text-main);
-        }
-
-        .brand span {
-            color: var(--accent);
-        }
-
-        .nav-links a {
+            letter-spacing: 2px;
             color: var(--text-main);
             text-decoration: none;
-            margin-left: 2.5rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
-        }
+        .brand span { color: var(--blob-2); }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
+        /* Hero */
         .hero {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             padding: 0 5%;
-            position: relative;
+            padding-top: 100px;
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 7vw, 6rem);
-            line-height: 1;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.1;
             font-weight: 800;
             margin-bottom: 1.5rem;
-            max-width: 1000px;
-            letter-spacing: -2px;
+            max-width: 900px;
         }
 
-        /* Typewriter effect span */
-        .dynamic-text {
-            color: var(--accent);
-            border-right: 4px solid var(--accent);
-            padding-right: 8px;
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            50% { border-color: transparent; }
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--blob-1), var(--blob-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
             font-size: 1.2rem;
             color: var(--text-muted);
-            max-width: 500px;
+            max-width: 600px;
             margin-bottom: 3rem;
         }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 5%;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
+        /* Expandable Services Cards */
+        .services {
+            padding: 5rem 5%;
+        }
+
+        .services-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .service-card {
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .service-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
             gap: 15px;
         }
 
-        .scroll-indicator::after {
-            content: '';
-            width: 50px;
-            height: 1px;
-            background-color: var(--text-main);
-            animation: stretch 2s infinite ease-in-out;
-            transform-origin: left;
+        .service-info p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 800px;
         }
 
-        @keyframes stretch {
-            0% { transform: scaleX(0); }
-            50% { transform: scaleX(1); }
-            100% { transform: scaleX(0); transform-origin: right; }
-        }
-
-        /* Services Section (Interactive Cards) */
-        .services {
-            padding: 8rem 5%;
-            background-color: var(--text-main);
-            color: var(--bg-color);
-        }
-
-        .services .section-title {
-            font-size: clamp(2rem, 5vw, 4rem);
-            margin-bottom: 4rem;
-            letter-spacing: -1px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        /* The Interactive Card */
-        .card {
-            background-color: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 3rem 2rem;
-            border-radius: 16px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--accent);
-            transform: translateY(100%);
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 0;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-        }
-
-        .card:hover::before {
-            transform: translateY(0);
-        }
-
-        .card-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .card-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            transition: transform 0.5s;
-        }
-
-        .card:hover .card-icon {
-            transform: scale(1.2) rotate(-10deg);
-        }
-
-        .card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: var(--bg-color);
-        }
-
-        .card p {
-            color: #aaaaaa;
+        .toggle-btn {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-family: inherit;
+            font-weight: 600;
             font-size: 1rem;
-            margin-bottom: 2rem;
-            transition: color 0.5s;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .card:hover p {
-            color: #ffffff;
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
         }
 
-        .card ul {
-            list-style: none;
+        /* The expandable details / tariffs */
+        .service-details {
             max-height: 0;
             opacity: 0;
             overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-top: 0;
         }
 
-        .card:hover ul {
-            max-height: 200px;
+        .service-card.active .service-details {
+            max-height: 1000px; /* arbitrary large height to allow content */
             opacity: 1;
+            margin-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 2rem;
         }
 
-        .card ul li {
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-            color: #ffffff;
-            transform: translateY(20px);
-            opacity: 0;
-            transition: all 0.4s ease forwards;
-        }
-
-        .card:hover ul li {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        
-        .card:hover ul li:nth-child(1) { transition-delay: 0.1s; }
-        .card:hover ul li:nth-child(2) { transition-delay: 0.2s; }
-        .card:hover ul li:nth-child(3) { transition-delay: 0.3s; }
-
-        /* Reveal Animation Classes */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Footer */
-        footer {
-            padding: 6rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            background-color: var(--bg-color);
-        }
-
-        .footer-text {
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            font-family: 'Syne', sans-serif;
-            font-weight: 700;
-            line-height: 1.2;
-            max-width: 600px;
-        }
-
-        .footer-text a {
-            color: var(--accent);
-            text-decoration: none;
-            position: relative;
-        }
-
-        .footer-text a::after {
-            content: '';
-            position: absolute;
+        /* Glassmorphism Tables */
+        .pricing-table {
             width: 100%;
-            height: 4px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--accent);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.4s ease;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 1rem;
         }
 
-        .footer-text a:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
+        .pricing-table th, .pricing-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .footer-meta {
-            text-align: right;
+        .pricing-table th {
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .pricing-table td strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .pricing-table td span.desc {
             font-size: 0.9rem;
             color: var(--text-muted);
         }
 
+        .pricing-table td.price {
+            text-align: right;
+            font-weight: 600;
+            color: var(--blob-2);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .service-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+            .toggle-btn { width: 100%; }
+            .pricing-table th, .pricing-table td { display: block; width: 100%; }
+            .pricing-table td.price { text-align: left; padding-top: 0; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Custom Cursor -->
-    <div class="cursor" id="custom-cursor"></div>
+    <!-- Fluid Glass Background -->
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
 
     <nav>
-        <a href="#" class="brand interactive">Emilió <span>Industries</span></a>
-        <div class="nav-links">
-            <a href="#services" class="interactive">Expertises</a>
-            <a href="#contact" class="interactive">Contact</a>
-        </div>
+        <a href="#" class="brand">Emilió <span>Ind.</span></a>
     </nav>
 
     <section class="hero">
-        <h1 class="reveal">La structure qui rend ta <br><span class="dynamic-text" id="typewriter"></span></h1>
-        <p class="reveal" style="transition-delay: 0.2s;">Faire le pont entre l'expertise institutionnelle des politiques sociales et la puissance de la production multimédia moderne.</p>
-        
-        <div class="scroll-indicator reveal" style="transition-delay: 0.4s;">Scroll pour découvrir</div>
+        <h1>La puissance d'une agence.<br><span>L'agilité du naturel.</span></h1>
+        <p>Un accompagnement sur-mesure pour <strong>toutes les structures</strong> : institutions, universités, associations et acteurs culturels. Du conseil stratégique à la production cinématographique, découvrez notre catalogue interactif.</p>
     </section>
 
-    <section id="services" class="services">
-        <h2 class="section-title reveal">Trois pôles.<br>Une seule exigence.</h2>
-        
-        <div class="grid">
-            <!-- Pôle 1 -->
-            <div class="card reveal interactive" style="transition-delay: 0.1s;">
-                <div class="card-content">
-                    <span class="card-icon">🏛️</span>
-                    <h3>Conseil & Ingénierie</h3>
-                    <p>Expertise pointue en protection de l'enfance. Interventions destinées aux universités, à l'ENPJJ et aux départements.</p>
-                    <ul>
-                        <li>Masterclass sur l'Adultisme</li>
-                        <li>Audit de Participation</li>
-                        <li>Ingénierie de projet social</li>
-                    </ul>
+    <section class="services">
+        <div class="services-container">
+            
+            <!-- CARD 1: CONSEIL -->
+            <div class="service-card glass">
+                <div class="service-header" onclick="toggleCard(this)">
+                    <div class="service-info">
+                        <h2>🏛️ Pôle Conseil & Ingénierie</h2>
+                        <p>Interventions à haute valeur ajoutée, destinées à l'ensemble du tissu institutionnel, académique et associatif.</p>
+                    </div>
+                    <button class="toggle-btn">Voir les tarifs & Détails</button>
+                </div>
+                <div class="service-details">
+                    <table class="pricing-table">
+                        <tr>
+                            <th>Prestation (Ingénierie Sociale)</th>
+                            <th style="text-align: right;">Tarification (HT)</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Conférence de Rang Expert / Keynote</strong>
+                                <span class="desc">Intervention plénière (1h à 3h) sur l'Adultisme ou la participation.</span>
+                            </td>
+                            <td class="price">800 € – 1 500 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Mission d'Audit & Diagnostic</strong>
+                                <span class="desc">Immersion dans votre institution. Entretiens, rapports et préconisations.</span>
+                            </td>
+                            <td class="price">4 000 € – 15 000 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Ingénierie de Campagne Publique</strong>
+                                <span class="desc">Conception intellectuelle d'une campagne de sensibilisation.</span>
+                            </td>
+                            <td class="price">Dès 3 500 €</td>
+                        </tr>
+                    </table>
                 </div>
             </div>
 
-            <!-- Pôle 2 -->
-            <div class="card reveal interactive" style="transition-delay: 0.2s;">
-                <div class="card-content">
-                    <span class="card-icon">🎥</span>
-                    <h3>Création Audiovisuelle</h3>
-                    <p>Production d'images brutes et esthétiques. Maîtrise totale du cadre légal (droits à l'image, cessions).</p>
-                    <ul>
-                        <li>Films documentaires</li>
-                        <li>Réalisation de clips (Cinéma)</li>
-                        <li>Identité visuelle</li>
-                    </ul>
+            <!-- CARD 2: AUDIOVISUEL -->
+            <div class="service-card glass">
+                <div class="service-header" onclick="toggleCard(this)">
+                    <div class="service-info">
+                        <h2>🎥 Pôle Audiovisuel & Cinéma</h2>
+                        <p>Production d'images brutes. Maîtrise totale du cadre légal. Équipement premium et équipe dédiée.</p>
+                    </div>
+                    <button class="toggle-btn">Voir les tarifs & Détails</button>
+                </div>
+                <div class="service-details">
+                    <table class="pricing-table">
+                        <tr>
+                            <th>Type de Production</th>
+                            <th style="text-align: right;">Tarification (HT)</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Film Institutionnel / Documentaire</strong>
+                                <span class="desc">Tournage multi-jours, montage, étalonnage cinéma. Droits inclus.</span>
+                            </td>
+                            <td class="price">Dès 6 000 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Réalisation de Clip Musical</strong>
+                                <span class="desc">Du clip digital léger au court-métrage narratif lourd. FX inclus.</span>
+                            </td>
+                            <td class="price">1 500 € – 10 000 €+</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Captation Événementielle Globale</strong>
+                                <span class="desc">Dispositif multi-caméras pour conférences ou concerts.</span>
+                            </td>
+                            <td class="price">1 200 € – 3 500 € / j</td>
+                        </tr>
+                    </table>
                 </div>
             </div>
 
-            <!-- Pôle 3 -->
-            <div class="card reveal interactive" style="transition-delay: 0.3s;">
-                <div class="card-content">
-                    <span class="card-icon">🎧</span>
-                    <h3>Label Musical</h3>
-                    <p>Développement d'artistes indépendants avec un modèle financier transparent. Protégez 100% de votre SACEM.</p>
-                    <ul>
-                        <li>Production & Studio</li>
-                        <li>Stratégie de distribution</li>
-                        <li>Gestion des Droits Voisins</li>
-                    </ul>
+            <!-- CARD 3: LABEL MUSICAL -->
+            <div class="service-card glass">
+                <div class="service-header" onclick="toggleCard(this)">
+                    <div class="service-info">
+                        <h2>🎧 Label & Édition Musicale</h2>
+                        <p>Structuration, financement et marketing musical. Le producteur avance les frais, l'artiste garde sa SACEM.</p>
+                    </div>
+                    <button class="toggle-btn">Voir les tarifs & Détails</button>
+                </div>
+                <div class="service-details">
+                    <table class="pricing-table">
+                        <tr>
+                            <th>Services Marketing & Distribution</th>
+                            <th style="text-align: right;">Tarification (HT)</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Distribution Numérique (Spotify, Apple...)</strong>
+                                <span class="desc">Création des Smartlinks, optimisation métadonnées.</span>
+                            </td>
+                            <td class="price">Forfait 300 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Campagne de Relations Presse (RP)</strong>
+                                <span class="desc">Envoi aux médias ciblés, relances et reporting de parutions.</span>
+                            </td>
+                            <td class="price">600 € – 1 500 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Achat d'Espace & Marketing Digital</strong>
+                                <span class="desc">Gestion de campagnes Meta Ads, TikTok Ads pour booster les streams.</span>
+                            </td>
+                            <td class="price">20% du budget Média</td>
+                        </tr>
+                    </table>
                 </div>
             </div>
+
         </div>
     </section>
 
-    <footer id="contact">
-        <div class="footer-text reveal">
-            Prêt à structurer votre projet ?<br>
-            <a href="mailto:contact@emilio.industries" class="interactive">Parlons-en.</a>
-        </div>
-        <div class="footer-meta reveal" style="transition-delay: 0.2s;">
-            M. Emilió Ferreira<br>
-            Lille, Hauts-de-France<br>
-            © 2026 Emilió Industries
-        </div>
+    <footer>
+        <p>Emilió Industries © 2026 — Lille, Hauts-de-France.</p>
     </footer>
 
     <script>
-        // 1. Custom Cursor Logic
-        const cursor = document.getElementById('custom-cursor');
-        const interactives = document.querySelectorAll('.interactive');
-
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
-
-        interactives.forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-        });
-
-        // 2. Typewriter Effect
-        const words = ["vision concrète.", "voix écoutée.", "carrière légitime.", "musique rentable."];
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typewriterElement = document.getElementById('typewriter');
-
-        function type() {
-            const currentWord = words[wordIndex];
+        function toggleCard(element) {
+            // Find the parent card
+            const card = element.closest('.service-card');
+            const btn = element.querySelector('.toggle-btn');
             
-            if (isDeleting) {
-                charIndex--;
+            // Toggle active class
+            card.classList.toggle('active');
+            
+            // Update button text
+            if (card.classList.contains('active')) {
+                btn.textContent = 'Fermer les détails';
+                btn.style.background = 'rgba(255, 255, 255, 0.1)';
             } else {
-                charIndex++;
-            }
-
-            typewriterElement.textContent = currentWord.substring(0, charIndex);
-
-            let typingSpeed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                typingSpeed = 2000; // Pause at the end of word
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                typingSpeed = 500; // Pause before typing new word
-            }
-
-            setTimeout(type, typingSpeed);
-        }
-        
-        // Start typing effect
-        setTimeout(type, 1000);
-
-        // 3. Scroll Reveal Animation
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
+                btn.textContent = 'Voir les tarifs & Détails';
+                btn.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0))';
             }
         }
-
-        window.addEventListener("scroll", reveal);
-        // Trigger once on load
-        reveal();
     </script>
 </body>
 </html>"""
 
-with open("index_v2_interactif.html", "w", encoding="utf-8") as f:
-    f.write(html_v2)
+with open("index_v3_liquidglass.html", "w", encoding="utf-8") as f:
+    f.write(html_v3)
     
-print("File index_v2_interactif.html generated successfully.")
+print("File index_v3_liquidglass.html generated successfully.")
